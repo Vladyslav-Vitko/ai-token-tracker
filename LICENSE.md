@@ -13,7 +13,7 @@ Subject to the terms of this Agreement, **Vladyslav Vitko** ("Licensor") grants 
 1. **Included IDE Subscription Plan Analytics (`$0.00` Plan Ledger)** for Antigravity IDE and Cursor IDE.
 2. **Hardware-Style Paid API Safety Switch (`LOCKED` / `ARMED`)** and Daily/Monthly USD Budget Circuit Breakers (`HTTP 429`).
 3. **Built-in Multi-Provider Proxy & Cost Tracking** (Google Gemini, Anthropic Claude, OpenAI, OpenRouter) for up to **5 Paid API projects**, **2 custom providers**, **3 custom model pricing rules**, and **500 rows per Cursor Usage CSV import**.
-4. **Integrated Paid API Test Console** and local dashboard visualization.
+4. **Integrated Paid API Test Console, Zero-Config Multi-Device Sync** (automatic cross-IDE and cross-computer sync for both Included Plan & Paid API ledgers), and local dashboard visualization.
 
 ---
 

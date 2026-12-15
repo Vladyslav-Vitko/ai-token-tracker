@@ -5,6 +5,19 @@ All notable changes to **AI Token & Cost Tracker** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.9] - 2026-12-15
+
+### Added
+- **sync, quotas:**
+  - Enable zero-config multi-device sync, auto-calibrating quotas, and Antigravity CLI discovery.
+  - Add zero-config multi-device sync, self-calibrating quotas, and inline anchor auto-drain.
+
+### Changed
+- Optimize end-to-end dashboard loading, tab/source switching, and WSL/SQLite I/O.
+
+### Fixed
+- **feedback:** Enable universal Cloudflare Worker relay delivery, honest fallback UX, and automatic secret redaction.
+
 ## [1.1.8] - 2026-11-27
 
 ### Added
@@ -149,6 +162,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hardware-style Paid API safety switch (`LOCKED` by default), daily/monthly USD budget circuit breakers, and `chmod 0600` secret storage.
 - Adaptive WCAG 2.2 AA / WAI-ARIA Dual-Tab Web Dashboard (`<dialog>`, Popover API, CSS `@container` queries) with full English and German (`EN` / `DE`) localization.
 
+[1.1.9]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.5...v1.1.6

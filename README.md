@@ -1,10 +1,10 @@
 🌐 **Language:** **English** | [Deutsch](./README.de.md)
 
-# ⚡ AI Token & Cost Tracker v1.1.8
+# ⚡ AI Token & Cost Tracker v1.1.9
 
 **Local-First Multi-Provider LLM Gateway, Per-Project Cost Accounting & IDE-Isolated Subscription Plan Analytics**
 
-[![Version](https://img.shields.io/badge/version-1.1.8-blue.svg)](https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest)
+[![Version](https://img.shields.io/badge/version-1.1.9-blue.svg)](https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest)
 [![VS Marketplace](https://img.shields.io/badge/VS%20Marketplace-Install-007ACC.svg)](https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker)
 [![Open VSX](https://img.shields.io/badge/Open%20VSX-Install-a60ee5.svg)](https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker)
 [![Python](<https://img.shields.io/badge/python-%3E%3D3.10%20(stdlib%20only)-3776AB.svg>)](#2-60-second-quickstart--installation)
@@ -14,7 +14,7 @@
 
 [**Install from VS Code Marketplace**](https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker) · [**Install from Open VSX**](https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker) · [**Download `.vsix` Release**](https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest) · [**60-Second Quickstart**](#2-60-second-quickstart--installation) · [**Get Pro / Team**](#8-commercial-licensing-free-vs-pro--team-edition) · [**Changelog**](./CHANGELOG.md)
 
-> **One Local Control Center for All Your AI Coding Costs:** **AI Token & Cost Tracker v1.1.8** is a 100% local-first (`127.0.0.1:8787`), zero-dependency telemetry gateway and multi-IDE extension for **Antigravity IDE, Cursor, VS Code, VSCodium, Windsurf, and CLI/SDK workflows**. It enforces a strict **Dual-Ledger Architecture** that separates **Included IDE Subscription Plans (`$0.00` extra cost)** from **Paid Multi-Provider API usage (`USD $` / `EUR €`)** across **Google Gemini (incl. Gemini 4 Argon & Carbon), Anthropic Claude, OpenAI, OpenRouter, and custom endpoints** (DeepSeek, Mistral, xAI, Ollama) — complete with per-project cost attribution, hardware-style budget circuit breakers, and `chmod 0600` API key isolation.
+> **One Local Control Center for All Your AI Coding Costs:** **AI Token & Cost Tracker v1.1.9** is a 100% local-first (`127.0.0.1:8787`), zero-dependency telemetry gateway and multi-IDE extension for **Antigravity IDE, Cursor, VS Code, VSCodium, Windsurf, and CLI/SDK workflows**. It enforces a strict **Dual-Ledger Architecture** that separates **Included IDE Subscription Plans (`$0.00` extra cost)** from **Paid Multi-Provider API usage (`USD $` / `EUR €`)** across **Google Gemini (incl. Gemini 4 Argon & Carbon), Anthropic Claude, OpenAI, OpenRouter, and custom endpoints** (DeepSeek, Mistral, xAI, Ollama) — complete with per-project cost attribution, hardware-style budget circuit breakers, and `chmod 0600` API key isolation.
 
 ---
 
@@ -57,12 +57,12 @@ Modern AI-assisted software engineering combines **flat-rate IDE subscriptions**
 2. **Silent Overage & Auto-Fallback Traps:** Exhausting an included IDE quota can silently fall back to billable API keys, causing unexpected cost spikes.
 3. **Contaminated Analytics:** Mixing `$0.00` flat-rate subscription tokens with billable API tokens distorts both financial reporting and prompt-cache efficiency metrics.
 
-**AI Token & Cost Tracker v1.1.8** eliminates these risks at the root via a shared local daemon (`http://127.0.0.1:8787`) backed by two strictly isolated SQLite WAL ledgers:
+**AI Token & Cost Tracker v1.1.9** eliminates these risks at the root via a shared local daemon (`http://127.0.0.1:8787`) backed by two strictly isolated SQLite WAL ledgers:
 
 | Dimension | Ledger 1: Included IDE Subscription Plan (`panel-plan`) | Ledger 2: Paid Multi-Model API (`panel-paid`) |
 | :--- | :--- | :--- |
 | **Marginal Cost** | **Always `$0.00` / `€0.00`** (covered by your IDE subscription) | **Exact per-request accounting in `USD ($)` & `EUR (€)`** |
-| **Data Sources** | Local IDE & AI chat extension transcripts across **7 sources** (`antigravity`, `cursor`, `copilot`, `claude-code`, `codex`, `cline`, `continue`), live IDE quota telemetry & hooks (`agy_plan_hook.py`, `cursor_plan_hook.py`, `claude_plan_hook.py`), 30s background sync & Cursor Usage CSV import | Local Multi-Provider Tracking Reverse Proxy (`/p/<project>/...` and `/p/<project>/v1/...`) |
+| **Data Sources** | Local IDE & AI chat extension transcripts across **7 sources** (`antigravity`, `cursor`, `copilot`, `claude-code`, `codex`, `cline`, `continue`), live self-calibrating IDE quota telemetry, inline 1-click quota anchoring (`Anchor + Auto-Drain`), hooks (`agy_plan_hook.py`, `cursor_plan_hook.py`, `claude_plan_hook.py`), zero-config automatic cross-IDE & multi-device account sync (`globalState` + silent `.ai-token-tracker` local mesh) & Cursor Usage CSV import | Local Multi-Provider Tracking Reverse Proxy (`/p/<project>/...` and `/p/<project>/v1/...`) + automatic multi-device sync |
 | **IDE Visibility** | Native Plan IDEs (**Antigravity**, **Cursor**) strictly isolate to their own plan & live circular quota ring gauges (`Weekly` / `5-Hour` / `Monthly` `%` remaining + reset countdown); **VS Code / VSCodium / Windsurf** show active host AI extensions; **Browser Hub** shows **All Active AI Plans & Extensions (`all`)** | Available across **all** IDEs (Antigravity, Cursor, VS Code, VSCodium, Windsurf) and standalone browsers |
 | **Token Metrics** | Live IDE Quota Rings (`%` remaining + refresh timer), `Uncached Input`, `Cache Read`, `Output`, `Cache Hit Ratio (%)`, `Equivalent API Value Saved ($)` | `Uncached Input`, `Cache Write (1.25×)`, `Cache Read`, `Output`, `Thinking / Reasoning`, `Net Cache Savings ($)` |
 | **Financial Safety** | Dynamic IDE/extension limits (auto-updated across IDE releases); never triggers billable API calls when plan quota is exhausted | Default **`LOCKED ($0.00 risk)`** + gold-framed daily/monthly UTC **USD & Token** circuit breakers (`HTTP 429`) |
@@ -87,7 +87,7 @@ The extension archive is **100% self-contained**: it embeds both the Webview UI 
 1. **Install from Registry:**
    - **VS Code:** Install from the [**Visual Studio Marketplace (`VladyslavVitko.ai-token-cost-tracker`)**](https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker).
    - **Antigravity IDE, Cursor, Windsurf, VSCodium:** Install from the [**Open VSX Registry (`VladyslavVitko/ai-token-cost-tracker`)**](https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker).
-   - **Or Direct `.vsix` Offline Install:** Download [`ai-token-tracker-1.1.8.vsix`](https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest) and run `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) → **`Extensions: Install from VSIX...`**.
+   - **Or Direct `.vsix` Offline Install:** Download [`ai-token-tracker-1.1.9.vsix`](https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest) and run `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) → **`Extensions: Install from VSIX...`**.
 2. **Start Working:**
    - Check the bottom-right IDE status bar: `🛡️ Plan: ... | Paid API: LOCKED ($0.00)`.
    - Click the status bar item to open the **Quick Menu**, view your **Included Plan (`$0.00`)** or **Paid API (`$ / €`)** dashboards, configure provider API keys (`chmod 0600`), or open the cross-IDE **Browser Hub** (`http://127.0.0.1:8787`).
@@ -109,7 +109,7 @@ What `./install.sh` performs idempotently:
 2. Symlinks `ai-api`, `agy-api`, `tracker-cli`, and `ai-tracker-server` into `~/.local/bin/`.
 3. Registers fail-open lifecycle & quota hooks (`bin/agy_plan_hook.py`, `bin/cursor_plan_hook.py`, and `bin/claude_plan_hook.py`) exclusively for Plan IDEs/CLIs present on the host.
 4. Enables the background service (`~/.config/systemd/user/ai-token-tracker.service` on Linux/WSL2 or `~/Library/LaunchAgents/local.ai-token-tracker.plist` on macOS).
-5. Packages `vscode-extension/ai-token-tracker-1.1.8.vsix` and installs it across all detected desktop and Remote/WSL IDE servers (`antigravity-ide`, `cursor`, `code`, `code-insiders`, `codium`, `windsurf`).
+5. Packages `vscode-extension/ai-token-tracker-1.1.9.vsix` and installs it across all detected desktop and Remote/WSL IDE servers (`antigravity-ide`, `cursor`, `code`, `code-insiders`, `codium`, `windsurf`).
 
 ---
 
@@ -420,6 +420,7 @@ The **Commercial Pro & Team Editions** are built for freelancers, agencies, and 
 | Feature / Entitlement | Free Community Edition (`FREE`) | Commercial Pro / Team Edition (`PRO` / `TEAM`) |
 | :--- | :--- | :--- |
 | **Included IDE Subscription Plan Analytics (`$0.00`)** | **Unlimited** (All 7 Plan IDEs & Extensions) | **Unlimited** (All 7 Plan IDEs & Extensions) |
+| **Multi-Device Sync across 2+ Computers (`Plan` & `Paid API`)** | **Included (`$0.00` · Zero-Config · Default SHA-256)** | **Included** |
 | **Paid API Safety Switch (`LOCKED` / `ARMED`) & Budget Caps** | **Included** | **Included** |
 | **Built-in Core Providers (Gemini, Claude, OpenAI, OpenRouter)** | **All 4 included** | **All 4 included** |
 | **Tracked Paid API Client / Repository Projects** | Up to **5 projects** | **Unlimited projects** |
@@ -493,7 +494,7 @@ flowchart TB
 ### 9.2 Modern Web Dashboard & Accessibility Standards (WCAG 2.2 AA)
 
 Served both at `http://127.0.0.1:8787` and inside the native VS Code Webview without heavy frontend frameworks:
-- **Native `<dialog>` Modals & Popover API:** 10 unified `<dialog>` modals (Endpoints & Keys with one-click copy, Model Tariff Editor, Provider & Key Vault, 4-tab Settings [`Safety & Limits` with gold-framed External Paid API USD & token caps, `Currency & Defaults`, `Plan Cycles`, `Diagnostics & Data`] with dirty-state protection, Live IDE Quota Sync & Calibration, API Test Console with protocol-aware reasoning hints, Request Receipt Inspector, Cursor CSV Import, License Manager with live quota meters, and Sticky Bottom-Right Bug Bounty & Feedback Reporter with previewable anonymized diagnostics) plus CSS-Anchor-Positioned export menus (`popover="auto"`).
+- **Native `<dialog>` Modals & Popover API:** Unified `<dialog>` modals (Endpoints & Keys with one-click copy, Model Tariff Editor, Provider & Key Vault, 4-tab Settings [`Safety & Limits` with gold-framed External Paid API USD & token caps, `Currency & Defaults`, `Plan Cycles`, `Diagnostics & Data`] with dirty-state protection, API Test Console with protocol-aware reasoning hints, Request Receipt Inspector, Cursor CSV Import, License Manager with live quota meters, and Sticky Bottom-Right Bug Bounty & Feedback Reporter with previewable anonymized diagnostics), inline click-to-anchor quota rings (`Anchor + Auto-Drain`), plus CSS-Anchor-Positioned export menus (`popover="auto"`).
 - **Responsive CSS Container Queries (`@container`):** Fluid component layouts (`sources-area`, `quotas-area`, `kpi-area`, `charts-area`, `providers-area`, `table-card`), live circular SVG quota ring gauges (`Weekly` / `5-Hour` / `Monthly` remaining `%`), and paired full-width SVG charts/heatmaps that adapt cleanly from narrow IDE split panels to ultra-wide monitors.
 - **Strict WCAG 2.2 AA & WAI-ARIA Compliance:** Full keyboard navigation (`.skip-link`, `:focus-visible`, arrow-key `role="tablist"` & `role="radiogroup"`), polite live announcements (`aria-live="polite"`), and universal multi-column sorting across all 7 analytics & catalog tables (`aria-sort`, natural string collation, 3-state priority reset).
 
@@ -515,14 +516,15 @@ Served both at `http://127.0.0.1:8787` and inside the native VS Code Webview wit
 | `POST` | `/api/models/upsert` / `/api/models/delete` | Creates, updates, or deletes model pricing rules prior to the wildcard fallback (`*`). |
 | `POST` | `/api/secrets/apikey` | Saves or clears API keys for one or multiple providers (`chmod 0600`). |
 | `POST` | `/api/plan/sync` | Triggers immediate incremental synchronization of local IDE plan transcripts (`ide`, `exts`, `surface`, `force`). |
-| `POST` | `/api/plan/quotas` | Synchronizes or resets (`action: "upsert"` / `"clear"`) live IDE & extension model quota windows (`%` remaining + refresh timestamps). |
+| `POST` | `/api/multi-device/sync` | Synchronizes zero-config account snapshots across IDE `globalState` (`setKeysForSync`) & `.ai-token-tracker/nodes/<device_id>.json` (free for Plan & Paid API). |
+| `POST` | `/api/plan/quotas` | Synchronizes, anchors (`action: "anchor"` with auto-drain), or resets (`action: "upsert"` / `"clear"`) live IDE & extension model quota windows (`%` remaining + refresh timestamps). |
 | `POST` | `/api/plan/cursor/import-csv` | Imports and idempotently deduplicates official Cursor Dashboard Usage CSV exports (Free limit: 500 rows/import). |
 | `POST` | `/api/playground/chat` | Executes an explicit Paid API test prompt through the local tracking proxy with optional reasoning config and cost receipt. |
 | `GET` | `/api/license/status` | Returns current license tier (`free`, `pro`, `team`), entitlements, live quota `usage` counters, and masked key status. |
 | `POST` | `/api/license/refresh` | Re-verifies active subscription status online with merchant (Polar.sh / Lemon Squeezy) and checks grace periods. |
 | `POST` | `/api/license/activate` / `/api/license/deactivate` | Activates or deactivates a commercial Pro / Team license key (Polar.sh, Lemon Squeezy, or Offline `AITT1-*`). |
-| `GET` | `/api/feedback/diagnostics` | Returns a sanitized, GDPR-safe technical diagnostic snapshot (`version`, `host_ide`, `os_platform`, `python_version`, `license_tier` — zero API keys or project names). |
-| `POST` | `/api/feedback/submit` | Submits a bug report or feedback item (with optional sanitized diagnostics) for the 1-Month Pro Bug Bounty / Priority Gift Key program. |
+| `GET` | `/api/feedback/diagnostics` | Returns a sanitized, GDPR-safe technical diagnostic snapshot (`version`, `host_ide`, `ui_surface`, `os_platform`, `is_wsl`, `python_version`, `license_tier` — zero API keys or project names). |
+| `POST` | `/api/feedback/submit` | Submits an auto-redacted bug report or feedback item (with optional diagnostics, idempotent retry, and guaranteed offline GitHub/clipboard fallback) for the 1-Month Pro Bug Bounty program. |
 | `POST` | `/api/admin/shutdown` | Gracefully stops the local daemon process for version upgrades (restricted to local IDE extensions; rejects Origin). |
 
 ### 9.4 Local Storage Paths & SQLite WAL Schema (`usage.sqlite3`)
@@ -564,7 +566,7 @@ python3 tests/test_backend_e2e.py
 node tests/test_frontend_ui.mjs
 python3 tests/test_release_pipeline.py
 
-# Build self-contained Open Packaging Conventions archive: vscode-extension/ai-token-tracker-1.1.8.vsix
+# Build self-contained Open Packaging Conventions archive: vscode-extension/ai-token-tracker-1.1.9.vsix
 python3 vscode-extension/build_vsix.py
 ```
 
