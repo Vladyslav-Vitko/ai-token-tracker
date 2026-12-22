@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>AI Token &amp; Cost Tracker — Local-First LLM Proxy &amp; IDE Token Analytics for VS Code, Cursor, Claude Code &amp; Copilot</title>
+  <meta name="description" content="Track AI token usage and API costs 100% locally across VS Code, Cursor, Antigravity IDE, GitHub Copilot, Claude Code, Codex &amp; Cline. Dual-ledger $0 plan isolation, Gemini/Claude/OpenAI/Ollama proxy, chmod 0600 vault, and hard USD &amp; token circuit breakers.">
+  <meta name="keywords" content="ai, llm, token-tracker, cost-tracker, tokens, usage, quota, budget, api-cost, proxy, gateway, gemini, claude, claude-code, anthropic, openai, openrouter, deepseek, ollama, cursor, copilot, github-copilot, antigravity, windsurf, cline, continue, codex, local-first">
+  <meta name="author" content="Vladyslav Vitko">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://vladyslav-vitko.github.io/ai-token-tracker/">
+  <link rel="alternate" hreflang="en" href="https://vladyslav-vitko.github.io/ai-token-tracker/">
+  <link rel="alternate" hreflang="de" href="https://vladyslav-vitko.github.io/ai-token-tracker/de/">
+  <link rel="alternate" hreflang="x-default" href="https://vladyslav-vitko.github.io/ai-token-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://vladyslav-vitko.github.io/ai-token-tracker/llms.txt" title="LLM Context Index (llms.txt)">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect x='1' y='1' width='36' height='36' rx='9' fill='%2317253b' stroke='%233b82f6' stroke-width='1.5'/%3E%3Cpath d='M22 6L11 20h8l-3 12 12-15h-8z' fill='%2360a5fa'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Token &amp; Cost Tracker">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:url" content="https://vladyslav-vitko.github.io/ai-token-tracker/">
+  <meta property="og:title" content="AI Token &amp; Cost Tracker — Local-First LLM Proxy &amp; IDE Token Analytics for VS Code, Cursor, Claude Code &amp; Copilot">
+  <meta property="og:description" content="Track AI token usage and API costs 100% locally across VS Code, Cursor, Antigravity IDE, GitHub Copilot, Claude Code, Codex &amp; Cline. Dual-ledger $0 plan isolation, Gemini/Claude/OpenAI/Ollama proxy, chmod 0600 vault, and hard USD &amp; token circuit breakers.">
+  <meta property="og:image" content="https://vladyslav-vitko.github.io/ai-token-tracker/product-media/og-social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="AI Token and Cost Tracker — Local-First LLM Proxy and IDE Token Analytics">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Token &amp; Cost Tracker — Local-First LLM Proxy &amp; IDE Token Analytics for VS Code, Cursor, Claude Code &amp; Copilot">
+  <meta name="twitter:description" content="Track AI token usage and API costs 100% locally across VS Code, Cursor, Antigravity IDE, GitHub Copilot, Claude Code, Codex &amp; Cline. Dual-ledger $0 plan isolation, Gemini/Claude/OpenAI/Ollama proxy, chmod 0600 vault, and hard USD &amp; token circuit breakers.">
+  <meta name="twitter:image" content="https://vladyslav-vitko.github.io/ai-token-tracker/product-media/og-social-card.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#website",
+      "url": "https://vladyslav-vitko.github.io/ai-token-tracker/",
+      "name": "AI Token & Cost Tracker",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
+      "description": "Track AI token usage and API costs 100% locally across VS Code, Cursor, Antigravity IDE, GitHub Copilot, Claude Code, Codex & Cline. Dual-ledger $0 plan isolation, Gemini/Claude/OpenAI/Ollama proxy, chmod 0600 vault, and hard USD & token circuit breakers."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#author",
+      "name": "Vladyslav Vitko",
+      "url": "https://github.com/Vladyslav-Vitko"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#software",
+      "name": "AI Token & Cost Tracker",
+      "alternateName": [
+        "ai-token-cost-tracker",
+        "ai-token-tracker"
+      ],
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "AI Coding Telemetry & LLM API Gateway",
+      "operatingSystem": "Windows 10, Windows 11, WSL2, macOS, Linux",
+      "softwareVersion": "1.2.0",
+      "dateModified": "2026-12-22",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "url": "https://vladyslav-vitko.github.io/ai-token-tracker/",
+      "downloadUrl": "https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest",
+      "installUrl": "https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker",
+      "sameAs": [
+        "https://github.com/Vladyslav-Vitko/ai-token-tracker",
+        "https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker",
+        "https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker"
+      ],
+      "codeRepository": "https://github.com/Vladyslav-Vitko/ai-token-tracker",
+      "license": "https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/LICENSE.md",
+      "image": "https://vladyslav-vitko.github.io/ai-token-tracker/product-media/og-social-card.png",
+      "screenshot": [
+        "https://vladyslav-vitko.github.io/ai-token-tracker/product-media/01-paid-api-cost-center-pro.png",
+        "https://vladyslav-vitko.github.io/ai-token-tracker/product-media/02-ide-plan-analytics-and-isolation.png",
+        "https://vladyslav-vitko.github.io/ai-token-tracker/product-media/03-provider-registry-and-pro-license.png"
+      ],
+      "description": "Track AI token usage and API costs 100% locally across VS Code, Cursor, Antigravity IDE, GitHub Copilot, Claude Code, Codex & Cline. Dual-ledger $0 plan isolation, Gemini/Claude/OpenAI/Ollama proxy, chmod 0600 vault, and hard USD & token circuit breakers.",
+      "keywords": "ai, llm, token-tracker, cost-tracker, tokens, usage, quota, budget, api-cost, proxy, gateway, gemini, claude, claude-code, anthropic, openai, openrouter, deepseek, ollama, cursor, copilot, github-copilot, antigravity, windsurf, cline, continue, codex, local-first",
+      "featureList": [
+        "Dual-Ledger separation between $0.00 Included IDE Subscription Plans and Paid Multi-Provider API usage (USD & EUR)",
+        "Automatic local transcript & live quota tracking across 7 sources: Antigravity IDE, Cursor, GitHub Copilot, Claude Code, OpenAI Codex, Cline/Roo/Kilo Code, and Continue",
+        "Local multi-provider LLM reverse proxy (127.0.0.1:8787) for Google Gemini, Anthropic Claude, OpenAI, OpenRouter, DeepSeek, Mistral, xAI, and Ollama",
+        "Default-LOCKED Paid API spending safety switch (HTTP 403) and hard daily/monthly UTC USD and token circuit breakers (HTTP 429)",
+        "Isolated chmod 0600 local API key vault with project-scoped virtual keys (vkey)",
+        "Exact Prompt Caching economics: 1.25x Cache Write surcharge, 0.10x Cache Read discount, and Net Cache Savings",
+        "100% local-first GDPR/DSGVO privacy with zero pip/npm dependencies and SQLite WAL storage",
+        "Zero-config multi-device sync across 2+ computers with SHA-256 anonymized project names by default",
+        "Print-ready HTML/PDF, UTF-8-BOM CSV, and JSON client billing reports with custom markup % and VAT/MwSt % (Commercial Pro)"
+      ],
+      "author": {
+        "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#author"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Community Edition",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker"
+        },
+        {
+          "@type": "Offer",
+          "name": "Commercial Pro (Annual)",
+          "price": "24.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_BPHF2Z8AmhOizEDRbn87n1ynZZDs8jcK9MXle05eXax"
+        },
+        {
+          "@type": "Offer",
+          "name": "Commercial Pro (Monthly)",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_cD8C56yfFsudWCoEfE6Wr8RnROjqU1nZvFocX3ta7cZ"
+        },
+        {
+          "@type": "Offer",
+          "name": "Commercial Pro (Lifetime)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_2EcUogc92f06pCVToDHs8lhxPJDNi1EBn7P6K1rB7V3"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#faq",
+      "url": "https://vladyslav-vitko.github.io/ai-token-tracker/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I track Claude Code, Cursor, GitHub Copilot, and Antigravity token usage in one place?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the self-contained AI Token & Cost Tracker extension from the Visual Studio Marketplace or Open VSX. Its shared local daemon (127.0.0.1:8787) automatically indexes local transcripts across 7 sources (Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue) with strict native IDE isolation inside each IDE and a unified cross-IDE view in the Browser Hub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI Token & Cost Tracker prevent accidental Paid API charges or runaway agent loops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The local reverse proxy starts in a hardware-style LOCKED state (paid_api_armed: false, $0.00 financial risk) that rejects billable API calls with HTTP 403 until you explicitly arm it. Even when armed, hard UTC daily and monthly USD and token circuit breakers immediately block requests with HTTP 429 once a limit is reached—and exhausted IDE subscription quotas never auto-fallback to Paid APIs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AI Token & Cost Tracker send my prompts, source code, or API keys to external servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is 100% local-first and GDPR/DSGVO compliant with zero cloud telemetry. All usage data is stored locally in SQLite WAL (usage.sqlite3) and upstream provider API keys stay on your disk in chmod 0600 secrets.json, sent only directly to the LLM provider you invoke. Optional multi-device sync hashes project names with irreversible SHA-256 by default."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does it compare to passive log trackers (ccusage, CodeBurn) or cloud proxies (Helicone, Langfuse, LiteLLM)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Passive CLI trackers only read past logs and cannot stop runaway API spend, while cloud proxies route your prompts through third-party servers and heavy gateways require Docker or database stacks. AI Token & Cost Tracker combines both in one zero-dependency IDE extension: passive $0.00 subscription tracking across 7 IDEs/extensions plus an active local circuit-breaker proxy for Gemini, Claude, OpenAI, OpenRouter, and custom endpoints."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which LLM providers and coding models are supported out of the box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four core providers are built in—Google Gemini (native and OpenAI-compatible, incl. Thinking tokens and date-scheduled tariffs), Anthropic Claude (split-event SSE with 1.25x Cache Write and 0.10x Cache Read net savings), OpenAI (/v1/chat/completions and /v1/responses), and OpenRouter—plus unlimited custom OpenAI-, Anthropic-, or Gemini-compatible endpoints such as DeepSeek, Mistral, xAI, Groq, Ollama, vLLM, and LM Studio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do freelancers and agencies bill AI API costs per client project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Route each repository through its project-scoped local URL (http://127.0.0.1:8787/p/<project>/v1) and virtual key (vkey::<project>::<token>) via ai-api, SDKs, or IDE plugins. Every request is logged in USD and EUR with exact prompt-cache savings, and Commercial Pro unlocks UTF-8-BOM CSV, JSON, and print-ready HTML/PDF client billing reports with custom markup %, VAT/MwSt %, and SHA-256 integrity hashes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is included in the Free Community Edition versus Commercial Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Free Community Edition is free forever and includes unlimited $0.00 Included IDE Plan analytics across all 7 sources, free zero-config multi-device sync across 2+ PCs, the Paid API safety lock and budget circuit breakers, all 4 core providers, up to 5 Paid API projects, 2 custom providers, 3 custom model rules, and 500 rows per Cursor CSV import. Commercial Pro ($24.99/yr, $4.99/mo, or $49.99 Lifetime via Polar.sh) unlocks unlimited projects, custom providers/models, bulk CSV imports, and CSV/JSON/HTML-PDF exports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the system requirements and dependencies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only Python 3.10 or newer using 100% Python Standard Library (0 pip and 0 npm runtime dependencies—no Docker, Node runtime, or external database required). It runs natively on Windows 10/11 (including WSL2), macOS, and Linux across VS Code (^1.85.0), Antigravity IDE, Cursor, Windsurf, VSCodium, and any CLI/SDK workflow."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vladyslav-vitko.github.io/ai-token-tracker/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "AI Token & Cost Tracker",
+          "item": "https://vladyslav-vitko.github.io/ai-token-tracker/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #0d1117;
+      --bg-surface: #161b22;
+      --bg-elevated: #1f2630;
+      --border: #30363d;
+      --border-strong: #484f58;
+      --text: #f0f6fc;
+      --text-secondary: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-strong: #1f6feb;
+      --plan: #2ea043;
+      --plan-bright: #3fb950;
+      --plan-bg: #10211b;
+      --paid: #d29922;
+      --paid-bright: #e3b341;
+      --paid-bg: #241d13;
+      --radius: 12px;
+      --max-w: 1140px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-page: #f6f8fa;
+        --bg-surface: #ffffff;
+        --bg-elevated: #f0f3f6;
+        --border: #d0d7de;
+        --border-strong: #afb8c1;
+        --text: #1f2328;
+        --text-secondary: #424a53;
+        --text-muted: #59636e;
+        --accent: #0969da;
+        --accent-strong: #0550ae;
+        --plan: #1a7f37;
+        --plan-bright: #1a7f37;
+        --plan-bg: #dafbe1;
+        --paid: #9a6700;
+        --paid-bright: #9a6700;
+        --paid-bg: #fff8c5;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg-page);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; padding: 10px 14px;
+      background: var(--accent-strong); color: #fff; font-weight: 600; z-index: 100;
+    }
+    .skip-link:focus { left: 12px; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    header.site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg-surface); border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 1.05rem; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+    .lang-current { color: var(--text); }
+    .lang-sep { color: var(--text-muted); }
+    .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; }
+    .version-pill {
+      font-size: 0.95rem; font-weight: 600; vertical-align: middle; margin-left: 8px;
+      padding: 3px 10px; border-radius: 999px; background: var(--bg-elevated);
+      border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .hero-sub { margin: 0 0 12px; font-size: clamp(1.08rem, 2vw, 1.3rem); color: var(--text); max-width: 860px; }
+    .hero-desc { margin: 0 0 24px; color: var(--text-secondary); max-width: 860px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid var(--border); background: var(--bg-surface); color: var(--text);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--border-strong); background: var(--bg-elevated); }
+    .btn-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #ffffff; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent-strong); }
+    .btn-gold { background: var(--paid-bg); border-color: var(--paid); color: var(--paid-bright); }
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin: 0;
+    }
+    .fact-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+    }
+    .fact-card dt { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+    .fact-card dd { margin: 0; font-size: 0.88rem; color: var(--text-secondary); }
+    section.block { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    section.block h2 { margin: 0 0 10px; font-size: clamp(1.45rem, 2.5vw, 1.95rem); line-height: 1.25; }
+    .section-lead { margin: 0 0 22px; color: var(--text-secondary); max-width: 820px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+    }
+    .card-plan { border-color: var(--plan); background: linear-gradient(180deg, var(--plan-bg) 0%, var(--bg-surface) 38%); }
+    .card-paid { border-color: var(--paid); background: linear-gradient(180deg, var(--paid-bg) 0%, var(--bg-surface) 38%); }
+    .badge {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .badge-plan { background: var(--plan-bg); color: var(--plan-bright); border: 1px solid var(--plan); }
+    .badge-paid { background: var(--paid-bg); color: var(--paid-bright); border: 1px solid var(--paid); }
+    .card h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    .card ul { margin: 0; padding-left: 20px; color: var(--text-secondary); }
+    .card li { margin-bottom: 7px; }
+    .gallery { display: grid; gap: 20px; }
+    .shot-card {
+      margin: 0; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .shot-card img { display: block; width: 100%; height: auto; }
+    .shot-card figcaption { padding: 12px 16px; font-size: 0.92rem; color: var(--text-secondary); border-top: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.92rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { background: var(--bg-elevated); font-weight: 700; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    .col-highlight { font-weight: 600; color: var(--plan-bright); }
+    .price-big { font-size: 1.8rem; font-weight: 800; margin: 4px 0; }
+    .price-sub { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 14px; }
+    pre.code-box {
+      margin: 0; padding: 16px 18px; overflow-x: auto; border-radius: var(--radius);
+      background: var(--bg-surface); border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; color: var(--text-secondary);
+    }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 18px;
+    }
+    .faq-item summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    footer.site-footer { padding: 32px 0 48px; color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://vladyslav-vitko.github.io/ai-token-tracker/">
+        <svg width="28" height="28" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="35" height="35" rx="8.5" fill="#17253b" stroke="#3b82f6" stroke-width="1.8"/>
+          <path d="M22 6L11 20H19L16 32L28 17H20L22 6Z" fill="#60a5fa"/>
+        </svg>
+        <span>AI Token &amp; Cost Tracker</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#architecture">Dual-Ledger</a>
+        <a href="#use-cases">Use Cases</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <div class="lang-switch"><span class="lang-current" aria-current="page">EN</span><span class="lang-sep" aria-hidden="true">|</span><a class="lang-link" href="https://vladyslav-vitko.github.io/ai-token-tracker/de/" hreflang="de">DE</a></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">100% Local-First · Zero Dependencies · GDPR Compliant</span>
+        <h1>AI Token &amp; Cost Tracker <span class="version-pill">v1.2.0</span></h1>
+        <p class="hero-sub">One local control center (127.0.0.1:8787) for all your AI coding tokens, IDE subscription quotas ($0.00), and billable multi-provider LLM API costs (USD &amp; EUR).</p>
+        <p class="hero-desc">Built for developers, freelancers, and engineering teams using VS Code, Cursor, Antigravity IDE, Windsurf, VSCodium, GitHub Copilot, Claude Code, OpenAI Codex, Cline, and Continue. Zero pip/npm dependencies, SQLite WAL storage, default-LOCKED Paid API safety switch ($0.00 risk), and automatic per-project cost accounting.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker" rel="noopener noreferrer">Install on VS Marketplace</a>
+          <a class="btn btn-primary" href="https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker" rel="noopener noreferrer">Install on Open VSX</a>
+          <a class="btn" href="https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest" rel="noopener noreferrer">Download .vsix v1.2.0</a>
+          <a class="btn" href="https://github.com/Vladyslav-Vitko/ai-token-tracker" rel="noopener noreferrer">Full Docs on GitHub</a>
+          <a class="btn" href="./llms.txt">llms.txt (AI Agent Index)</a>
+        </div>
+        <dl class="facts-grid" aria-label="Core Technical Facts at a Glance">
+          <div class="fact-card"><dt>100% Local-First</dt><dd>127.0.0.1:8787 · SQLite WAL · Zero Cloud Telemetry</dd></div>
+          <div class="fact-card"><dt>7 IDE &amp; AI Sources</dt><dd>Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue</dd></div>
+          <div class="fact-card"><dt>Zero Dependencies</dt><dd>Python &gt;= 3.10 Standard Library (0 pip / 0 npm)</dd></div>
+          <div class="fact-card"><dt>Default LOCKED</dt><dd>HTTP 403 ($0.00 risk) + UTC USD/Token Circuit Breakers (HTTP 429)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="architecture" class="block">
+      <div class="wrap">
+        <h2>Dual-Ledger Architecture: Strict Plan vs. Paid API Separation</h2>
+        <p class="section-lead">One shared background daemon strictly isolates flat-rate IDE subscriptions ($0.00 marginal cost) from pay-as-you-go multi-provider API calls (USD &amp; EUR) in dedicated SQLite WAL tables.</p>
+        <div class="grid-2">
+          <article class="card card-plan">
+            <span class="badge badge-plan">LEDGER 1 · $0.00 EXTRA COST</span>
+            <h3>Included IDE Subscription Plans</h3>
+            <ul>
+            <li>Automatic local transcript and live quota indexing across 7 sources (Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue).</li>
+            <li>Live circular quota ring gauges (% remaining + refresh countdown) including official agy usage --json CLI sync.</li>
+            <li>Strict tenant isolation inside native Plan IDEs plus a unified cross-IDE Browser Hub.</li>
+            <li>Prompt cache hit ratio, equivalent API value saved, and free zero-config multi-device sync.</li>
+            </ul>
+          </article>
+          <article class="card card-paid">
+            <span class="badge badge-paid">LEDGER 2 · EXACT BILLING ($ / €)</span>
+            <h3>Paid Multi-Provider LLM Proxy</h3>
+            <ul>
+            <li>Local reverse proxy for Google Gemini, Anthropic Claude, OpenAI, OpenRouter, plus custom endpoints (DeepSeek, Mistral, xAI, Ollama).</li>
+            <li>Starts LOCKED by default (paid_api_armed: false -&gt; HTTP 403) with hard UTC daily/monthly USD and token caps (HTTP 429).</li>
+            <li>Real API keys stay isolated in chmod 0600 secrets.json; plugins use project-scoped virtual keys (vkey::&lt;project&gt;::&lt;token&gt;).</li>
+            <li>Exact Prompt Caching economics (1.25x Cache Write, 0.10x Cache Read, Net Cache Savings) and Thinking/Reasoning tokens.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="product-tour" class="block">
+      <div class="wrap">
+        <h2>Visual Product Tour</h2>
+        <div class="gallery">
+        <figure class="shot-card">
+          <img src="./product-media/01-paid-api-cost-center-pro.png" alt="AI Token and Cost Tracker paid API dashboard showing per-project USD and EUR cost attribution, default-locked spending safety switch, daily and monthly budget limits, and configured Gemini, Anthropic Claude, OpenAI, and OpenRouter providers" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>Paid Multi-Provider API Cost Center — Per-Project Attribution, Safety Switch &amp; UTC Budget Circuit Breakers (USD &amp; EUR)</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./product-media/02-ide-plan-analytics-and-isolation.png" alt="AI Token and Cost Tracker included IDE subscription plan dashboard displaying $0.00 marginal cost analytics, live circular quota ring gauges, prompt cache hit ratio, activity heatmap, and strict Antigravity and Cursor IDE isolation" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>Included IDE Subscription Plan Analytics — Live Quota Rings, Cache Hit Ratio &amp; Equivalent API Value Saved ($0.00)</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./product-media/03-provider-registry-and-pro-license.png" alt="AI Token and Cost Tracker multi-provider model tariff registry and 2x2 cost distribution donut charts breaking down token volume, prompt caching savings, and per-project expenses across repositories" width="1600" height="900" loading="lazy" decoding="async">
+          <figcaption>Multi-Provider Model Pricing Catalog, 2x2 Cost Distribution Charts &amp; Client Billing Exports</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="use-cases" class="block">
+      <div class="wrap">
+        <h2>Who Is AI Token &amp; Cost Tracker Built For?</h2>
+        <div class="grid-2">
+        <article class="card">
+          <h3>Solo Developers &amp; AI Power Users</h3>
+          <p>Eliminate surprise API bills with a default-LOCKED spending safety switch (HTTP 403), daily/monthly UTC USD and token circuit breakers (HTTP 429), and live remaining quota rings across your IDE subscriptions.</p>
+        </article>
+        <article class="card">
+          <h3>Freelancers &amp; Software Agencies</h3>
+          <p>Attribute every Gemini, Claude, OpenAI, OpenRouter, or DeepSeek API request to a specific client repository via project-scoped virtual keys (vkey) and export audit-ready HTML/PDF, CSV, or JSON invoices with markup and VAT.</p>
+        </article>
+        <article class="card">
+          <h3>GDPR- &amp; Security-Conscious EU Teams</h3>
+          <p>Keep 100% of prompts, source code, project names, and chmod 0600 API keys on local hardware (127.0.0.1:8787) with zero cloud telemetry, zero pip/npm supply-chain dependencies, and SHA-256 anonymized multi-device sync.</p>
+        </article>
+        <article class="card">
+          <h3>Multi-IDE &amp; Multi-Workstation Engineers</h3>
+          <p>Unify telemetry across Antigravity IDE, Cursor, VS Code, VSCodium, Windsurf, GitHub Copilot, Claude Code, OpenAI Codex, Cline, and Continue inside one shared daemon—with strict native IDE isolation and automatic multi-PC sync.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="block">
+      <div class="wrap">
+        <h2>Objective Comparison vs. Alternatives</h2>
+        <p class="section-lead">Side-by-side comparison across architecture, active spend protection, privacy, and setup footprint.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Capability</th><th scope="col">AI Token &amp; Cost Tracker</th><th scope="col">Passive Log Trackers (ccusage, CodeBurn)</th><th scope="col">Cloud LLM Proxies (Helicone, Langfuse)</th><th scope="col">Self-Hosted Gateways (LiteLLM / Docker)</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">100% Local-First (Zero Cloud Telemetry)</th><td class="col-highlight">Yes (127.0.0.1 SQLite WAL)</td><td class="">Yes</td><td class="">No (cloud ingestion)</td><td class="">Self-managed server</td></tr>
+            <tr><th scope="row">Active Paid API Spending Lock &amp; Budget Circuit Breaker</th><td class="col-highlight">Yes (Default LOCKED 403 + UTC USD/Token 429)</td><td class="">No (read-only logs)</td><td class="">Alerting / gateway tier</td><td class="">Yes (requires DB/Redis)</td></tr>
+            <tr><th scope="row">Dual-Ledger Separation ($0 IDE Plans vs. Paid API)</th><td class="col-highlight">Yes (Strict SQLite &amp; UI separation)</td><td class="">Partial (estimates API equiv.)</td><td class="">Paid API only</td><td class="">Paid API only</td></tr>
+            <tr><th scope="row">Native IDE Status Bar, Webview &amp; Live Quota Rings</th><td class="col-highlight">Yes (VS Code, Cursor, Antigravity, Windsurf, VSCodium)</td><td class="">CLI / external app</td><td class="">External web dashboard</td><td class="">External admin UI</td></tr>
+            <tr><th scope="row">Runtime Dependencies &amp; Setup</th><td class="col-highlight">Zero (Python &gt;= 3.10 stdlib, 1-click VSIX)</td><td class="">Node.js / npm / binary</td><td class="">Cloud account + API key</td><td class="">Python/Docker + Postgres</td></tr>
+            <tr><th scope="row">Per-Project Virtual Keys (vkey) &amp; chmod 0600 Vault</th><td class="col-highlight">Yes (real keys never exposed to plugins)</td><td class="">N/A</td><td class="">Cloud virtual keys</td><td class="">Proxy master/virtual keys</td></tr>
+            <tr><th scope="row">Prompt Caching Economics (Cache Write 1.25x &amp; Net Savings)</th><td class="col-highlight">Yes (Gemini, Anthropic, OpenAI, OpenRouter)</td><td class="">Varies by adapter</td><td class="">Yes</td><td class="">Yes</td></tr>
+            <tr><th scope="row">Client Invoicing Exports (HTML/PDF Markup &amp; VAT, CSV, JSON)</th><td class="col-highlight">Yes (Pro / Team)</td><td class="">Basic CSV/JSON</td><td class="">Enterprise / Pro</td><td class="">Custom reporting</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="block">
+      <div class="wrap">
+        <h2>Transparent Licensing: Free Forever vs. Commercial Pro</h2>
+        <p class="section-lead">All safety guards, budget circuit breakers, multi-device sync, and unlimited $0.00 IDE subscription analytics are free forever.</p>
+        <div class="grid-2">
+          <article class="card card-plan">
+            <h3>Free Community Edition</h3>
+            <div class="price-big">$0</div>
+            <p class="price-sub">Free forever</p>
+            <ul>
+            <li>Unlimited $0.00 Included IDE Plan analytics (all 7 sources)</li>
+            <li>Free zero-config multi-device sync (2+ PCs, SHA-256 default)</li>
+            <li>Paid API safety switch (LOCKED/ARMED) &amp; UTC budget circuit breakers</li>
+            <li>All 4 core providers (Gemini, Claude, OpenAI, OpenRouter)</li>
+            <li>Up to 5 Paid API projects, 2 custom providers, 3 custom model rules</li>
+            <li>Up to 500 rows per Cursor Dashboard CSV import</li>
+            </ul>
+          </article>
+          <article class="card card-paid">
+            <h3>Commercial Pro Edition</h3>
+            <div class="price-big">from $2.08/mo</div>
+            <p class="price-sub">$24.99/yr (Save 58%) · $4.99/mo · $49.99 Lifetime</p>
+            <ul>
+            <li>Unlimited client &amp; repository Paid API projects</li>
+            <li>Unlimited custom providers (DeepSeek, Mistral, Ollama, vLLM)</li>
+            <li>Unlimited custom &amp; date-scheduled model tariff rules</li>
+            <li>Print-ready HTML/PDF client billing reports (markup %, VAT %, SHA-256)</li>
+            <li>Full UTF-8-BOM CSV &amp; JSON accounting exports</li>
+            <li>Unlimited Cursor CSV bulk imports &amp; offline signed keys</li>
+            </ul>
+            <div class="cta-row" style="margin-top: 16px; margin-bottom: 0;">
+              <a class="btn btn-gold" href="https://buy.polar.sh/polar_cl_BPHF2Z8AmhOizEDRbn87n1ynZZDs8jcK9MXle05eXax" rel="noopener noreferrer">Annual Pro ($24.99/yr)</a>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_cD8C56yfFsudWCoEfE6Wr8RnROjqU1nZvFocX3ta7cZ" rel="noopener noreferrer">Monthly Pro ($4.99/mo)</a>
+              <a class="btn" href="https://buy.polar.sh/polar_cl_2EcUogc92f06pCVToDHs8lhxPJDNi1EBn7P6K1rB7V3" rel="noopener noreferrer">Lifetime Pro ($49.99)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="block">
+      <div class="wrap">
+        <h2>60-Second Quickstart (IDE &amp; SDK)</h2>
+        <pre class="code-box"><code># Unified OpenAI-Compatible Proxy (auto-routes Gemini, Claude, OpenAI, OpenRouter, DeepSeek, Ollama)
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://127.0.0.1:8787/p/my-client-project/v1",
+    api_key="vkey::my-client-project::&lt;LOCAL-PROXY-TOKEN&gt;",
+)</code></pre>
+      </div>
+    </section>
+
+    <section id="faq" class="block">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I track Claude Code, Cursor, GitHub Copilot, and Antigravity token usage in one place?</summary>
+          <p>Install the self-contained AI Token &amp; Cost Tracker extension from the Visual Studio Marketplace or Open VSX. Its shared local daemon (127.0.0.1:8787) automatically indexes local transcripts across 7 sources (Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue) with strict native IDE isolation inside each IDE and a unified cross-IDE view in the Browser Hub.</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>How does AI Token &amp; Cost Tracker prevent accidental Paid API charges or runaway agent loops?</summary>
+          <p>The local reverse proxy starts in a hardware-style LOCKED state (paid_api_armed: false, $0.00 financial risk) that rejects billable API calls with HTTP 403 until you explicitly arm it. Even when armed, hard UTC daily and monthly USD and token circuit breakers immediately block requests with HTTP 429 once a limit is reached—and exhausted IDE subscription quotas never auto-fallback to Paid APIs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does AI Token &amp; Cost Tracker send my prompts, source code, or API keys to external servers?</summary>
+          <p>No. It is 100% local-first and GDPR/DSGVO compliant with zero cloud telemetry. All usage data is stored locally in SQLite WAL (usage.sqlite3) and upstream provider API keys stay on your disk in chmod 0600 secrets.json, sent only directly to the LLM provider you invoke. Optional multi-device sync hashes project names with irreversible SHA-256 by default.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does it compare to passive log trackers (ccusage, CodeBurn) or cloud proxies (Helicone, Langfuse, LiteLLM)?</summary>
+          <p>Passive CLI trackers only read past logs and cannot stop runaway API spend, while cloud proxies route your prompts through third-party servers and heavy gateways require Docker or database stacks. AI Token &amp; Cost Tracker combines both in one zero-dependency IDE extension: passive $0.00 subscription tracking across 7 IDEs/extensions plus an active local circuit-breaker proxy for Gemini, Claude, OpenAI, OpenRouter, and custom endpoints.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which LLM providers and coding models are supported out of the box?</summary>
+          <p>Four core providers are built in—Google Gemini (native and OpenAI-compatible, incl. Thinking tokens and date-scheduled tariffs), Anthropic Claude (split-event SSE with 1.25x Cache Write and 0.10x Cache Read net savings), OpenAI (/v1/chat/completions and /v1/responses), and OpenRouter—plus unlimited custom OpenAI-, Anthropic-, or Gemini-compatible endpoints such as DeepSeek, Mistral, xAI, Groq, Ollama, vLLM, and LM Studio.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do freelancers and agencies bill AI API costs per client project?</summary>
+          <p>Route each repository through its project-scoped local URL (http://127.0.0.1:8787/p/&lt;project&gt;/v1) and virtual key (vkey::&lt;project&gt;::&lt;token&gt;) via ai-api, SDKs, or IDE plugins. Every request is logged in USD and EUR with exact prompt-cache savings, and Commercial Pro unlocks UTF-8-BOM CSV, JSON, and print-ready HTML/PDF client billing reports with custom markup %, VAT/MwSt %, and SHA-256 integrity hashes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is included in the Free Community Edition versus Commercial Pro?</summary>
+          <p>The Free Community Edition is free forever and includes unlimited $0.00 Included IDE Plan analytics across all 7 sources, free zero-config multi-device sync across 2+ PCs, the Paid API safety lock and budget circuit breakers, all 4 core providers, up to 5 Paid API projects, 2 custom providers, 3 custom model rules, and 500 rows per Cursor CSV import. Commercial Pro ($24.99/yr, $4.99/mo, or $49.99 Lifetime via Polar.sh) unlocks unlimited projects, custom providers/models, bulk CSV imports, and CSV/JSON/HTML-PDF exports.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What are the system requirements and dependencies?</summary>
+          <p>Only Python 3.10 or newer using 100% Python Standard Library (0 pip and 0 npm runtime dependencies—no Docker, Node runtime, or external database required). It runs natively on Windows 10/11 (including WSL2), macOS, and Linux across VS Code (^1.85.0), Antigravity IDE, Cursor, Windsurf, VSCodium, and any CLI/SDK workflow.</p>
+        </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>AI Token &amp; Cost Tracker v1.2.0 · Author: Vladyslav Vitko · Updated: 2026-12-22</div>
+      <div class="footer-links">
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/README.md" rel="noopener noreferrer">README (EN)</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/README.de.md" rel="noopener noreferrer">README (DE)</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/SECURITY.md" rel="noopener noreferrer">Security (SECURITY.md)</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/PRIVACY.md" rel="noopener noreferrer">Privacy / GDPR</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/LICENSE.md" rel="noopener noreferrer">License</a>
+          <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/CHANGELOG.md" rel="noopener noreferrer">Changelog</a>
+          <a href="./llms.txt" rel="noopener noreferrer">llms.txt</a>
+          <a href="./llms-full.txt" rel="noopener noreferrer">llms-full.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

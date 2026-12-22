@@ -5,6 +5,21 @@ All notable changes to **AI Token & Cost Tracker** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-22
+
+### Added
+- **seo, geo:** Add SSoT SEO/GEO generator, static EN/DE showcase site with JSON-LD, llms.txt, OG social card, and Marketplace metadata optimization.
+- **sync, ext:** Preserve multi-device cycle start dates via lossless 14-day rollups, IDE update resync, and official agy login onboarding.
+
+### Changed
+- **ui:** Simplify live quota cards to clean read-only automatic telemetry without redundant status pills.
+
+### Fixed
+- **quotas:** Unify discrete 7d/5h rolling cycles, per-pool idle honesty, canonical model weights, official agy CLI sync, and CHECKPOINT ingestion.
+
+### Documentation
+- **readme:** Document discrete rolling cycles, official agy CLI live quotas, CHECKPOINT capture, and automatic background calibration (EN/DE).
+
 ## [1.1.9] - 2026-12-15
 
 ### Added
@@ -162,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hardware-style Paid API safety switch (`LOCKED` by default), daily/monthly USD budget circuit breakers, and `chmod 0600` secret storage.
 - Adaptive WCAG 2.2 AA / WAI-ARIA Dual-Tab Web Dashboard (`<dialog>`, Popover API, CSS `@container` queries) with full English and German (`EN` / `DE`) localization.
 
+[1.2.0]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.9...v1.2.0
 [1.1.9]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.6...v1.1.7
