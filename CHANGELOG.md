@@ -5,6 +5,22 @@ All notable changes to **AI Token & Cost Tracker** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-24
+
+### Added
+- **plan:** Track Cursor monthly credit pool and in-IDE On-Demand overage in Tab 1 and Pro reports.
+- **models, sync:** Update Dec 2026 Paid API model catalog and add GDPR-clean opt-in catalog sync.
+- **ui, ext:** Add IDE walkthrough, drift banner, and Paid API onboarding.
+- **media, release:** Add hero workflow visual and SVG security guard.
+- **ingestor:** Add bulkhead adapter isolation and schema-drift health.
+- **seo:** Add validated Google Search Console meta verification support via SSoT metadata.
+
+### Fixed
+- **proxy:** Persist non-streaming API receipts before flushing body.
+
+### Documentation
+- **readme, seo:** Add 2-mode quickstart, Pro ROI, and GEO catalog fix.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added
@@ -177,6 +193,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hardware-style Paid API safety switch (`LOCKED` by default), daily/monthly USD budget circuit breakers, and `chmod 0600` secret storage.
 - Adaptive WCAG 2.2 AA / WAI-ARIA Dual-Tab Web Dashboard (`<dialog>`, Popover API, CSS `@container` queries) with full English and German (`EN` / `DE`) localization.
 
+[1.2.1]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.9...v1.2.0
 [1.1.9]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/Vladyslav-Vitko/ai-token-tracker/compare/v1.1.7...v1.1.8

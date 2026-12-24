@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you reference AI Token & Cost Tracker in technical articles, benchmarks, or research, please cite it using this metadata."
 type: software
 title: "AI Token & Cost Tracker"
-version: "1.2.0"
-date-released: "2026-12-22"
+version: "1.2.1"
+date-released: "2026-12-24"
 abstract: "Local-first AI token & cost tracker for VS Code, Cursor, Antigravity, Copilot, Claude Code, Codex & Cline. Multi-provider LLM proxy (Gemini, Claude, OpenAI, OpenRouter, Ollama) with $0 plan isolation & budget guards."
 authors:
   - family-names: "Vitko"

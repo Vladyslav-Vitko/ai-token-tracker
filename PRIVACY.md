@@ -29,6 +29,11 @@
 - For anti-spam protection, the relay hashes the connecting IP (`SHA-256`) strictly in ephemeral 10-minute edge rate-limit cache entries; raw IP addresses are **never** logged or written to bug reports.
 - API keys, `secrets.json` contents, prompts, completions, source code, and project names are **never** included in diagnostic snapshots. If direct HTTPS delivery is unavailable (offline or corporate firewall), your text stays preserved locally with 1-click GitHub Issue and Markdown clipboard fallback options.
 
+### 2.2 Optional Model Pricing Catalog Sync (Strict Opt-In · Offline by Default)
+
+- **Privacy by Default (Art. 25 GDPR):** Automatic catalog updates are **disabled by default** (`catalog_sync.auto_update: false`), meaning zero unsolicited outbound requests occur on fresh installations or air-gapped machines.
+- **Zero-PII Static HTTPS GET:** Only when you explicitly click **Check Updates** (Tab 2 / Settings), execute `tracker-cli sync-catalog`, or opt in to weekly checks does the local daemon send a plain static HTTPS `GET` to `https://vladyslav-vitko.github.io/ai-token-tracker/catalog/v1/models.json` (or your configured Enterprise intranet URL) with `Accept: application/json`, optional `If-None-Match`, and generic `User-Agent: ai-token-tracker` (legal basis: Art. 6(1)(a) GDPR). No cookies, API keys, license keys, device IDs, project names, or usage metrics are ever transmitted.
+
 ---
 
 ## 3. Datenschutzerklärung (Deutsch — DSGVO)
@@ -55,6 +60,11 @@
 - Zum Schutz vor Spam nutzt der Relay-Dienst ausschließlich einen flüchtigen `SHA-256`-Hash der IP-Adresse (10 Minuten Rate-Limit-Cache); Klartext-IP-Adressen werden **niemals** gespeichert oder in Fehlermeldungen aufgenommen.
 - Es werden niemals API-Schlüssel, `secrets.json`-Inhalte, Prompts, Quellcode oder Projektnamen in Diagnoseberichte aufgenommen. Falls keine direkte HTTPS-Verbindung möglich ist (Offline/Firewall), bleibt Ihr Text lokal erhalten und lässt sich per 1-Klick-Fallback (GitHub-Issue oder Zwischenablage) übermitteln.
 
-### 3.5 Ihre Rechte nach DSGVO
+### 3.5 Optionaler Abgleich des Modell-Preiskatalogs (Strikter Opt-In · Standardmäßig Offline)
+
+- **Datenschutz durch Voreinstellung (Art. 25 DSGVO):** Automatische Katalog-Prüfungen sind **standardmäßig deaktiviert** (`catalog_sync.auto_update: false`), sodass im Normal- oder Offline-Betrieb keinerlei ausgehende Anfragen stattfinden.
+- **Zero-PII statisches HTTPS-GET:** Erst wenn Sie ausdrücklich auf **Katalog prüfen** klicken, `tracker-cli sync-catalog` ausführen oder die wöchentliche Prüfung per Opt-In aktivieren (Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO), lädt der lokale Daemon die statische Datei `https://vladyslav-vitko.github.io/ai-token-tracker/catalog/v1/models.json` (bzw. Ihre eigene Enterprise-Intranet-URL) ohne Cookies, API-Schlüssel, Lizenzschlüssel, Geräte-IDs, Projektnamen oder Nutzungsdaten.
+
+### 3.6 Ihre Rechte nach DSGVO
 
 Da sämtliche Nutzungsdaten ausschließlich lokal auf Ihrem eigenen Gerät gespeichert werden, haben Sie jederzeit die volle Kontrolle über Ihre Daten und können diese jederzeit durch Löschen der lokalen Datei `usage.sqlite3` bzw. `secrets.json` vollständig entfernen.

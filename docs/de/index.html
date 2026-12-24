@@ -9,6 +9,7 @@
   <meta name="keywords" content="ai, llm, token-tracker, cost-tracker, tokens, usage, quota, budget, api-cost, proxy, gateway, gemini, claude, claude-code, anthropic, openai, openrouter, deepseek, ollama, cursor, copilot, github-copilot, antigravity, windsurf, cline, continue, codex, local-first">
   <meta name="author" content="Vladyslav Vitko">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="google-site-verification" content="rUvtmKCkgso7GZDviz_h4Pt658m4GSC-TwQHuTbwL54">
   <link rel="canonical" href="https://vladyslav-vitko.github.io/ai-token-tracker/de/">
   <link rel="alternate" hreflang="en" href="https://vladyslav-vitko.github.io/ai-token-tracker/">
   <link rel="alternate" hreflang="de" href="https://vladyslav-vitko.github.io/ai-token-tracker/de/">
@@ -65,8 +66,8 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "AI Coding Telemetry & LLM API Gateway",
       "operatingSystem": "Windows 10, Windows 11, WSL2, macOS, Linux",
-      "softwareVersion": "1.2.0",
-      "dateModified": "2026-12-22",
+      "softwareVersion": "1.2.1",
+      "dateModified": "2026-12-24",
       "inLanguage": [
         "en",
         "de"
@@ -158,7 +159,7 @@
           "name": "Wie verhindert AI Token & Cost Tracker versehentliche Paid-API-Kosten oder kostspielige Agenten-Schleifen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der lokale Reverse Proxy startet im Zustand GESPERRT (paid_api_armed: false, $0.00 Risiko) und lehnt kostenpflichtige API-Aufrufe mit HTTP 403 ab, bis Sie ihn aktiv freigeben. Auch im freigegebenen Modus blockieren harte UTC-Tages- und Monatslimits für USD und Tokens weitere Aufrufe sofort mit HTTP 429 — ohne stillen Fallback von erschöpften IDE-Abos."
+            "text": "Der lokale Reverse Proxy startet im Zustand GESPERRT (paid_api_armed: false) und lehnt kostenpflichtige API-Aufrufe mit HTTP 403 ab, bis Sie ihn aktiv freigeben. Auch im freigegebenen Modus blockieren harte UTC-Tages- und Monatslimits für USD und Tokens weitere Aufrufe sofort mit HTTP 429 — ohne stillen Fallback von erschöpften IDE-Abos."
           }
         },
         {
@@ -422,22 +423,26 @@
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow">100 % Lokal · Null Abhängigkeiten · DSGVO-konform</span>
-        <h1>AI Token &amp; Cost Tracker <span class="version-pill">v1.2.0</span></h1>
-        <p class="hero-sub">Ein lokaler Leitstand (127.0.0.1:8787) für alle KI-Coding-Tokens, inkludierte IDE-Abo-Kontingente ($0.00) und kostenpflichtige Multi-Provider API-Kosten (USD &amp; EUR).</p>
-        <p class="hero-desc">Entwickelt für Entwickler, Freelancer und Teams mit VS Code, Cursor, Antigravity IDE, Windsurf, VSCodium, GitHub Copilot, Claude Code, OpenAI Codex, Cline und Continue. Ohne pip-/npm-Pakete, mit SQLite WAL, standardmäßig GESPERRTEM Paid-API-Schutzschalter ($0.00 Risiko) und projektgenauer Abrechnung.</p>
+        <h1>AI Token &amp; Cost Tracker <span class="version-pill">v1.2.1</span></h1>
+        <p class="hero-sub">$0.00 IDE-Abo-Kontingente mit 1 Klick im Blick — plus projektgenauer Paid-API-Kostenschutz ohne Cloud-Telemetrie.</p>
+        <p class="hero-desc">Sofort einsatzbereit mit Zero-Config Quota-Ringen für VS Code, Cursor, Antigravity IDE, Copilot, Claude Code, Codex, Cline und Continue. Optional aktivierbar: projektgenaue Paid-API-Abrechnung (Gemini, Claude, OpenAI, OpenRouter, Ollama) mit Ausgabenschutz, der bis zur Freigabe bei $0.00 gesperrt bleibt.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=VladyslavVitko.ai-token-cost-tracker" rel="noopener noreferrer">VS Code Marketplace</a>
           <a class="btn btn-primary" href="https://open-vsx.org/extension/VladyslavVitko/ai-token-cost-tracker" rel="noopener noreferrer">Open VSX (Cursor / Antigravity)</a>
-          <a class="btn" href="https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest" rel="noopener noreferrer">.vsix v1.2.0 laden</a>
+          <a class="btn" href="https://github.com/Vladyslav-Vitko/ai-token-tracker/releases/latest" rel="noopener noreferrer">.vsix v1.2.1 laden</a>
           <a class="btn" href="https://github.com/Vladyslav-Vitko/ai-token-tracker" rel="noopener noreferrer">Vollständige Doku (GitHub)</a>
           <a class="btn" href="../llms.txt">llms.txt (AI-Agent-Index)</a>
         </div>
         <dl class="facts-grid" aria-label="Technische Kernfakten auf einen Blick">
           <div class="fact-card"><dt>100 % Lokal</dt><dd>127.0.0.1:8787 · SQLite WAL · 0 Cloud-Telemetrie</dd></div>
-          <div class="fact-card"><dt>7 IDE- &amp; KI-Quellen</dt><dd>Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue</dd></div>
+          <div class="fact-card"><dt>7 IDE- &amp; KI-Quellen</dt><dd>Fehlerisoliert: Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue</dd></div>
           <div class="fact-card"><dt>Null Abhängigkeiten</dt><dd>Python &gt;= 3.10 Standard Library (0 pip / 0 npm)</dd></div>
-          <div class="fact-card"><dt>Standard GESPERRT</dt><dd>HTTP 403 ($0.00 Risiko) + UTC USD/Token-Limits (HTTP 429)</dd></div>
+          <div class="fact-card"><dt>Ausgabenschutz</dt><dd>Paid APIs bis zur Freigabe gesperrt + automatische UTC-Budget-Limits</dd></div>
         </dl>
+        <figure class="shot-card" style="margin-top: 22px;">
+          <img src="../product-media/00-hero-workflow.svg" alt="AI Token and Cost Tracker 4-Schritte-Workflow: Zero-Config IDE-Kontingente, Projekt-Schutzschalter, Live-Abrechnung und HTML/PDF-Kundenbericht" width="1600" height="900" decoding="async">
+          <figcaption>Vom Zero-Config Quota-Tracking bis zum druckfertigen HTML/PDF-Kundenbericht in 4 Schritten</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -542,6 +547,19 @@
       <div class="wrap">
         <h2>Transparentes Lizenzmodell: Dauerhaft Free vs. Commercial Pro</h2>
         <p class="section-lead">Alle Sicherheitsfunktionen, Budget-Sperren, Multi-Geräte-Sync und die gesamte $0.00 IDE-Abo-Analytik sind dauerhaft kostenlos.</p>
+        <div class="card" style="margin-bottom: 18px; border-color: var(--paid);">
+          <h3 style="margin-bottom: 12px;">Praxis-ROI: Refinanziert Jährlich Pro (24,99 $/Jahr) mit 1 Kundenrechnung</h3>
+          <div class="grid-2">
+            <div>
+              <strong>Vorher · Gemischte Provider-Rechnung</strong>
+              <p style="margin: 6px 0 0; color: var(--text-secondary);">142,80 $ Gesamtrechnung über 4 Repositories — keine Projektzuordnung, ~45 Min. Excel-Aufwand oder KI-Kosten aus der eigenen Marge bezahlt.</p>
+            </div>
+            <div>
+              <strong style="color: var(--plan-bright);">Nachher · Mit Commercial Pro</strong>
+              <p style="margin: 6px 0 0; color: var(--text-secondary);">Projekt acme-erp: 64,20 $ Netto-API + 15 % Aufschlag + 19 % MwSt. = 87,86 $ (80,83 €) druckfertige PDF-Rechnungsanlage inkl. SHA-256-Prüfsumme &amp; 38,40 $ Cache-Ersparnis.</p>
+            </div>
+          </div>
+        </div>
         <div class="grid-2">
           <article class="card card-plan">
             <h3>Free Community Edition</h3>
@@ -601,7 +619,7 @@ client = OpenAI(
         </details>
         <details class="faq-item" open>
           <summary>Wie verhindert AI Token &amp; Cost Tracker versehentliche Paid-API-Kosten oder kostspielige Agenten-Schleifen?</summary>
-          <p>Der lokale Reverse Proxy startet im Zustand GESPERRT (paid_api_armed: false, $0.00 Risiko) und lehnt kostenpflichtige API-Aufrufe mit HTTP 403 ab, bis Sie ihn aktiv freigeben. Auch im freigegebenen Modus blockieren harte UTC-Tages- und Monatslimits für USD und Tokens weitere Aufrufe sofort mit HTTP 429 — ohne stillen Fallback von erschöpften IDE-Abos.</p>
+          <p>Der lokale Reverse Proxy startet im Zustand GESPERRT (paid_api_armed: false) und lehnt kostenpflichtige API-Aufrufe mit HTTP 403 ab, bis Sie ihn aktiv freigeben. Auch im freigegebenen Modus blockieren harte UTC-Tages- und Monatslimits für USD und Tokens weitere Aufrufe sofort mit HTTP 429 — ohne stillen Fallback von erschöpften IDE-Abos.</p>
         </details>
         <details class="faq-item">
           <summary>Werden Prompts, Quellcode oder API-Schlüssel an externe Server übertragen?</summary>
@@ -634,7 +652,7 @@ client = OpenAI(
 
   <footer class="site-footer">
     <div class="wrap">
-      <div>AI Token &amp; Cost Tracker v1.2.0 · Autor: Vladyslav Vitko · Aktualisiert: 2026-12-22</div>
+      <div>AI Token &amp; Cost Tracker v1.2.1 · Autor: Vladyslav Vitko · Aktualisiert: 2026-12-24</div>
       <div class="footer-links">
           <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker" rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/README.de.md" rel="noopener noreferrer">README (DE)</a>

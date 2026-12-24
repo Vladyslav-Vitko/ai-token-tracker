@@ -1,6 +1,6 @@
 # AI Token & Cost Tracker
 
-> AI Token & Cost Tracker (v1.2.0, updated 2026-12-22) is a 100% local-first (`http://127.0.0.1:8787`), zero-dependency (`0 pip` / `0 npm`, Python >= 3.10 stdlib) multi-provider LLM API gateway, per-project cost accounting engine, and multi-IDE telemetry extension for VS Code, Antigravity IDE, Cursor, Windsurf, VSCodium, and CLI/SDK workflows. Authored by Vladyslav Vitko. Enforces strict Dual-Ledger separation between `$0.00` Included IDE Subscription Plans (7 sources: Antigravity, Cursor, GitHub Copilot, Claude Code, OpenAI Codex, Cline/Roo/Kilo Code, Continue) and billable Paid Multi-Provider API usage (USD & EUR across Google Gemini, Anthropic Claude, OpenAI, OpenRouter, DeepSeek, Mistral, xAI, Ollama) with a default-LOCKED safety switch (`HTTP 403`, `$0.00` risk), UTC USD & token budget circuit breakers (`HTTP 429`), and `chmod 0600` local API key isolation.
+> AI Token & Cost Tracker (v1.2.1, updated 2026-12-24) is a 100% local-first (`http://127.0.0.1:8787`), zero-dependency (`0 pip` / `0 npm`, Python >= 3.10 stdlib) multi-provider LLM API gateway, per-project cost accounting engine, and multi-IDE telemetry extension for VS Code, Antigravity IDE, Cursor, Windsurf, VSCodium, and CLI/SDK workflows. Authored by Vladyslav Vitko. Enforces strict Dual-Ledger separation between `$0.00` Included IDE Subscription Plans (7 sources: Antigravity, Cursor, GitHub Copilot, Claude Code, OpenAI Codex, Cline/Roo/Kilo Code, Continue) and billable Paid Multi-Provider API usage (USD & EUR across Google Gemini, Anthropic Claude, OpenAI, OpenRouter, DeepSeek, Mistral, xAI, Ollama) with a default-LOCKED safety switch (`HTTP 403`), UTC USD & token budget circuit breakers (`HTTP 429`), and `chmod 0600` local API key isolation.
 
 ## Core Documentation & Machine-Readable Bundles
 - [Product Overview & Interactive Showcase (English)](https://vladyslav-vitko.github.io/ai-token-tracker/): Canonical web landing page with Schema.org SoftwareApplication and FAQPage metadata.
@@ -8,6 +8,7 @@
 - [Complete Technical Manual (README.md)](https://raw.githubusercontent.com/Vladyslav-Vitko/ai-token-tracker/main/README.md): Full English architecture, installation, CLI (`ai-api`, `tracker-cli`), REST API, proxy routing, and SQLite WAL schema.
 - [Vollständiges Handbuch (README.de.md)](https://raw.githubusercontent.com/Vladyslav-Vitko/ai-token-tracker/main/README.de.md): Complete German technical documentation with 1:1 structural parity.
 - [Full Single-File LLM Context Bundle (llms-full.txt)](https://vladyslav-vitko.github.io/ai-token-tracker/llms-full.txt): Concatenated plain-Markdown bundle of documentation, security policy, GDPR privacy policy, license, and pricing catalog for one-shot agent ingestion.
+- [Verified Paid API Model Pricing Catalog JSON (catalog/v1/models.json)](https://vladyslav-vitko.github.io/ai-token-tracker/catalog/v1/models.json): Static SHA-256-verified JSON manifest powering opt-in Zero-PII catalog sync.
 - [Security Policy & Threat Model (SECURITY.md)](https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/SECURITY.md): Loopback-only binding, default-LOCKED Paid API guard, `chmod 0600` key vault, `vkey` authentication, and vulnerability reporting.
 - [GDPR / DSGVO Privacy Policy (PRIVACY.md)](https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/PRIVACY.md): Bilingual local-first privacy guarantee (zero cloud telemetry, SHA-256 anonymized multi-device sync).
 - [Dual-Tier Freemium & Commercial Pro License (LICENSE.md)](https://github.com/Vladyslav-Vitko/ai-token-tracker/blob/main/LICENSE.md): Free Community Edition quotas vs. Commercial Pro & Team entitlements.
@@ -21,11 +22,11 @@
 - [Public Showcase Repository](https://github.com/Vladyslav-Vitko/ai-token-tracker): Documentation, screenshots, issue tracker, and public release artifacts.
 
 ## Key Technical Facts (Quick Reference)
-- **Current Version:** `1.2.0` (SemVer 2.0.0)
+- **Current Version:** `1.2.1` (SemVer 2.0.0)
 - **Runtime Requirements:** Python `>= 3.10` standard library only (`0 pip`, `0 npm`, no Docker, no external database). OS: Windows 10/11 (native & WSL2), macOS (`launchd`), Linux (`systemd --user`, Desktop & Remote-SSH).
 - **Ledger 1 (Included IDE Plans — `$0.00`):** Tracks 7 local IDE/extension sources (`antigravity`, `cursor`, `copilot`, `claude-code`, `codex`, `cline`, `continue`) with live circular quota rings (`7d` / `5h` / `monthly`), prompt cache hit ratio, equivalent API value saved, strict native IDE isolation, and free zero-config multi-device sync.
 - **Ledger 2 (Paid Multi-Provider API — `USD $` / `EUR €`):** Local reverse proxy at `http://127.0.0.1:8787/p/<project>/v1` (unified OpenAI-compat), `/p/<project>/anthropic`, `/p/<project>/gemini`, and `/p/<project>/<provider>/v1`. Supports streaming SSE & synchronous JSON, Thinking/Reasoning tokens, Anthropic `1.25x` Cache Write & `0.10x` Cache Read net cache savings, and date-scheduled model tariff rules.
-- **Safety Guarantees:** Default `paid_api_armed: false` (`HTTP 403`, `$0.00` risk), UTC daily (`$15` default) & monthly (`$120` default) USD and optional token circuit breakers (`HTTP 429`), real provider API keys isolated in `chmod 0600` `secrets.json`, project-scoped virtual keys (`vkey::<project>::<token>`), zero auto-fallback from exhausted IDE plans.
+- **Safety Guarantees:** Default `paid_api_armed: false` (`HTTP 403`), UTC daily (`$15` default) & monthly (`$120` default) USD and optional token circuit breakers (`HTTP 429`), real provider API keys isolated in `chmod 0600` `secrets.json`, project-scoped virtual keys (`vkey::<project>::<token>`), zero auto-fallback from exhausted IDE plans.
 
 ## Objective Comparison vs. Alternatives
 | Capability | AI Token & Cost Tracker | Passive Log Trackers (ccusage, CodeBurn) | Cloud LLM Proxies (Helicone, Langfuse) | Self-Hosted Gateways (LiteLLM / Docker) |
@@ -50,7 +51,7 @@
 Install the self-contained AI Token & Cost Tracker extension from the Visual Studio Marketplace or Open VSX. Its shared local daemon (127.0.0.1:8787) automatically indexes local transcripts across 7 sources (Antigravity, Cursor, Copilot, Claude Code, Codex, Cline, Continue) with strict native IDE isolation inside each IDE and a unified cross-IDE view in the Browser Hub.
 
 ### How does AI Token & Cost Tracker prevent accidental Paid API charges or runaway agent loops?
-The local reverse proxy starts in a hardware-style LOCKED state (paid_api_armed: false, $0.00 financial risk) that rejects billable API calls with HTTP 403 until you explicitly arm it. Even when armed, hard UTC daily and monthly USD and token circuit breakers immediately block requests with HTTP 429 once a limit is reached—and exhausted IDE subscription quotas never auto-fallback to Paid APIs.
+The local reverse proxy starts in a LOCKED state (paid_api_armed: false) that rejects billable API calls with HTTP 403 until you explicitly arm it. Even when armed, hard UTC daily and monthly USD and token circuit breakers immediately block requests with HTTP 429 once a limit is reached—and exhausted IDE subscription quotas never auto-fallback to Paid APIs.
 
 ### Does AI Token & Cost Tracker send my prompts, source code, or API keys to external servers?
 No. It is 100% local-first and GDPR/DSGVO compliant with zero cloud telemetry. All usage data is stored locally in SQLite WAL (usage.sqlite3) and upstream provider API keys stay on your disk in chmod 0600 secrets.json, sent only directly to the LLM provider you invoke. Optional multi-device sync hashes project names with irreversible SHA-256 by default.

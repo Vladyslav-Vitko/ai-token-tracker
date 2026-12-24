@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="AI Token and Cost Tracker 4-step workflow: Zero-Config IDE Quotas, Project Spend Guard, Live Request Costing, and Client HTML/PDF Invoice Export">
+  <style>
+    .step-card { opacity: 0.72; transition: opacity 0.3s ease; }
+    .step-ring { opacity: 0; }
+    .flow-dot { opacity: 0.25; }
+    @keyframes hlStep1 {
+      0%, 23% { opacity: 1; }
+      26%, 97% { opacity: 0.68; }
+      100% { opacity: 1; }
+    }
+    @keyframes hlStep2 {
+      0%, 24% { opacity: 0.68; }
+      26%, 48% { opacity: 1; }
+      51%, 100% { opacity: 0.68; }
+    }
+    @keyframes hlStep3 {
+      0%, 49% { opacity: 0.68; }
+      51%, 73% { opacity: 1; }
+      76%, 100% { opacity: 0.68; }
+    }
+    @keyframes hlStep4 {
+      0%, 74% { opacity: 0.68; }
+      76%, 98% { opacity: 1; }
+      100% { opacity: 0.68; }
+    }
+    @keyframes ringStep1 {
+      0%, 23% { opacity: 1; }
+      26%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes ringStep2 {
+      0%, 24% { opacity: 0; }
+      26%, 48% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    @keyframes ringStep3 {
+      0%, 49% { opacity: 0; }
+      51%, 73% { opacity: 1; }
+      76%, 100% { opacity: 0; }
+    }
+    @keyframes ringStep4 {
+      0%, 74% { opacity: 0; }
+      76%, 98% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes progressSweep {
+      0% { width: 120px; }
+      25% { width: 460px; }
+      50% { width: 820px; }
+      75% { width: 1180px; }
+      96% { width: 1512px; }
+      100% { width: 120px; }
+    }
+    .c1 { animation: hlStep1 12s infinite ease-in-out; }
+    .c2 { animation: hlStep2 12s infinite ease-in-out; }
+    .c3 { animation: hlStep3 12s infinite ease-in-out; }
+    .c4 { animation: hlStep4 12s infinite ease-in-out; }
+    .r1 { animation: ringStep1 12s infinite ease-in-out; }
+    .r2 { animation: ringStep2 12s infinite ease-in-out; }
+    .r3 { animation: ringStep3 12s infinite ease-in-out; }
+    .r4 { animation: ringStep4 12s infinite ease-in-out; }
+    .prog-bar { animation: progressSweep 12s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) {
+      .c1, .c2, .c3, .c4 { animation: none; opacity: 1; }
+      .r1, .r2, .r3, .r4 { animation: none; opacity: 0.45; }
+      .prog-bar { animation: none; width: 1512px; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="wfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="50%" stop-color="#101824"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950"/>
+      <stop offset="50%" stop-color="#58a6ff"/>
+      <stop offset="100%" stop-color="#e3b341"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wfBg)"/>
+
+  <!-- Header Bar -->
+  <rect x="0" y="0" width="1600" height="82" fill="#161b22"/>
+  <line x1="0" y1="82" x2="1600" y2="82" stroke="#30363d" stroke-width="1"/>
+  <rect x="32" y="18" width="46" height="46" rx="11" fill="#17253b" stroke="#3b82f6" stroke-width="1.8"/>
+  <path d="M58 25 L45 42 H54 L51 57 L65 39 H56 Z" fill="#60a5fa"/>
+  <text x="94" y="38" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="21" font-weight="bold" fill="#f0f6fc">AI Token &amp; Cost Tracker — Workflow Overview</text>
+  <text x="94" y="61" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13.5" fill="#8b949e">Start with Zero-Config IDE Quotas → Optionally Enable Per-Project Paid API Cost Guard &amp; Client Billing</text>
+
+  <!-- Right Header Trust Chips -->
+  <rect x="1156" y="25" width="184" height="32" rx="16" fill="#10211b" stroke="#238636" stroke-width="1.2"/>
+  <text x="1248" y="45" text-anchor="middle" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12" font-weight="bold" fill="#3fb950">100% LOCAL · 0 DEPS</text>
+  <rect x="1352" y="25" width="216" height="32" rx="16" fill="#241d13" stroke="#bb8009" stroke-width="1.2"/>
+  <text x="1460" y="45" text-anchor="middle" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12" font-weight="bold" fill="#e3b341">PAID API: LOCKED</text>
+
+  <!-- =================================================================== -->
+  <!-- STEP 1: ZERO-CONFIG $0.00 IDE QUOTAS                                -->
+  <!-- =================================================================== -->
+  <g class="step-card c1">
+    <rect x="32" y="106" width="756" height="346" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+    <rect class="step-ring r1" x="32" y="106" width="756" height="346" rx="14" fill="none" stroke="#3fb950" stroke-width="2.6" opacity="0"/>
+    <rect x="54" y="126" width="194" height="26" rx="13" fill="#10211b" stroke="#238636" stroke-width="1"/>
+    <text x="151" y="143" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#3fb950">STEP 1 · ZERO-CONFIG</text>
+    <text x="54" y="182" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">Install Extension → Instant $0.00 IDE Quotas</text>
+    <text x="54" y="205" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#c9d1d9">Auto-indexes 7 local IDE &amp; AI chat sources. Zero API keys, zero proxy config.</text>
+
+    <!-- 4 Mini Quota Ring Tiles -->
+    <rect x="54" y="226" width="168" height="148" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <circle cx="138" cy="284" r="28" fill="none" stroke="#24303f" stroke-width="7"/>
+    <path d="M 138.00 256.00 A 28.00 28.00 0 1 1 112.62 272.17" fill="none" stroke="#3fb950" stroke-width="7.0" stroke-linecap="butt"/>
+    <text x="138" y="290" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="14" font-weight="bold" fill="#f0f6fc">82%</text>
+    <text x="138" y="336" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#f0f6fc">Cursor IDE</text>
+    <text x="138" y="356" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" fill="#8b949e">Monthly · $0.00</text>
+
+    <rect x="234" y="226" width="168" height="148" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <circle cx="318" cy="284" r="28" fill="none" stroke="#24303f" stroke-width="7"/>
+    <path d="M 318.00 256.00 A 28.00 28.00 0 1 1 290.07 285.95" fill="none" stroke="#58a6ff" stroke-width="7.0" stroke-linecap="butt"/>
+    <text x="318" y="290" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="14" font-weight="bold" fill="#f0f6fc">74%</text>
+    <text x="318" y="336" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#f0f6fc">Antigravity</text>
+    <text x="318" y="356" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" fill="#8b949e">Weekly · 5d 11h</text>
+
+    <rect x="414" y="226" width="168" height="148" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <circle cx="498" cy="284" r="28" fill="none" stroke="#24303f" stroke-width="7"/>
+    <path d="M 498.00 256.00 A 28.00 28.00 0 1 1 472.62 295.83" fill="none" stroke="#bc8cff" stroke-width="7.0" stroke-linecap="butt"/>
+    <text x="498" y="290" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="14" font-weight="bold" fill="#f0f6fc">68%</text>
+    <text x="498" y="336" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#f0f6fc">Claude Code</text>
+    <text x="498" y="356" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" fill="#8b949e">5h Window · $0.00</text>
+
+    <rect x="594" y="226" width="168" height="148" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <circle cx="678" cy="284" r="28" fill="none" stroke="#24303f" stroke-width="7"/>
+    <path d="M 678.00 256.00 A 28.00 28.00 0 1 1 662.75 260.52" fill="none" stroke="#39c5cf" stroke-width="7.0" stroke-linecap="butt"/>
+    <text x="678" y="290" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="14" font-weight="bold" fill="#f0f6fc">91%</text>
+    <text x="678" y="336" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#f0f6fc">Copilot +3</text>
+    <text x="678" y="356" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" fill="#8b949e">Codex · Cline · Cont.</text>
+
+    <!-- Status Bar Preview -->
+    <rect x="54" y="392" width="708" height="40" rx="8" fill="#0d1520" stroke="#238636" stroke-width="1.2"/>
+    <text x="72" y="417" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12.5" fill="#3fb950">IDE Status Bar:  Plan: 142.8k (82% left)  |  Paid API: Locked</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- STEP 2: OPTIONAL PROJECT ROUTING & SPEND GUARD                      -->
+  <!-- =================================================================== -->
+  <g class="step-card c2">
+    <rect x="812" y="106" width="756" height="346" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+    <rect class="step-ring r2" x="812" y="106" width="756" height="346" rx="14" fill="none" stroke="#58a6ff" stroke-width="2.6" opacity="0"/>
+    <rect x="834" y="126" width="174" height="26" rx="13" fill="#13233a" stroke="#2d5a9e" stroke-width="1"/>
+    <text x="921" y="143" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#58a6ff">STEP 2 · OPTIONAL</text>
+    <text x="834" y="182" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">Isolate Client Projects &amp; Guard API Spend</text>
+    <text x="834" y="205" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#c9d1d9">Real keys stay in your local 0600 vault. Unlock spend guard with hard daily/monthly caps.</text>
+
+    <!-- Project Route Code Box -->
+    <rect x="834" y="226" width="712" height="106" rx="10" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <text x="852" y="252" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12" fill="#8b949e"># Route any SDK, CLI, or AI plugin to a dedicated client project</text>
+    <text x="852" y="278" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="13" fill="#58a6ff">BASE_URL="http://127.0.0.1:8787/p/<tspan fill="#e3b341" font-weight="bold">acme-erp</tspan>/v1"</text>
+    <text x="852" y="302" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="13" fill="#3fb950">API_KEY="vkey::<tspan fill="#e3b341" font-weight="bold">acme-erp</tspan>::aitt_local_token"</text>
+    <text x="852" y="322" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="11.5" fill="#8b949e">Providers: Gemini · Anthropic Claude · OpenAI · OpenRouter · DeepSeek · Ollama</text>
+
+    <!-- Spend Guard Pills -->
+    <rect x="834" y="348" width="228" height="84" rx="10" fill="#241d13" stroke="#bb8009" stroke-width="1.2"/>
+    <text x="852" y="373" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">SPEND GUARD</text>
+    <text x="852" y="399" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="16" font-weight="bold" fill="#e3b341">Armed</text>
+    <text x="852" y="420" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" fill="#c9d1d9">Default: Locked</text>
+
+    <rect x="1076" y="348" width="228" height="84" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <text x="1094" y="373" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">DAILY UTC CAP</text>
+    <text x="1094" y="399" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="16" font-weight="bold" fill="#f0f6fc">$2.15 / $15.00</text>
+    <rect x="1094" y="412" width="190" height="7" rx="3.5" fill="#2c3440"/>
+    <rect x="1094" y="412" width="32" height="7" rx="3.5" fill="#3fb950"/>
+
+    <rect x="1318" y="348" width="228" height="84" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <text x="1336" y="373" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">MONTHLY UTC CAP</text>
+    <text x="1336" y="399" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="16" font-weight="bold" fill="#f0f6fc">$64.20 / $120.00</text>
+    <rect x="1336" y="412" width="190" height="7" rx="3.5" fill="#2c3440"/>
+    <rect x="1336" y="412" width="102" height="7" rx="3.5" fill="#e3b341"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- STEP 3: REAL-TIME PER-REQUEST COSTING & CACHE ECONOMICS             -->
+  <!-- =================================================================== -->
+  <g class="step-card c3">
+    <rect x="32" y="476" width="756" height="346" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+    <rect class="step-ring r3" x="32" y="476" width="756" height="346" rx="14" fill="none" stroke="#39c5cf" stroke-width="2.6" opacity="0"/>
+    <rect x="54" y="496" width="256" height="26" rx="13" fill="#112830" stroke="#256f7a" stroke-width="1"/>
+    <text x="182" y="513" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#39c5cf">STEP 3 · LIVE STREAMING RECEIPT</text>
+    <text x="54" y="552" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">Exact USD / EUR Cost &amp; Prompt-Cache Savings</text>
+    <text x="54" y="575" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#c9d1d9">Tracks SSE streaming tokens, 1.25x Cache Write, 0.10x Cache Read, and Reasoning tokens.</text>
+
+    <!-- Live Request Table -->
+    <rect x="54" y="598" width="712" height="202" rx="10" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+    <text x="72" y="624" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">PROJECT</text>
+    <text x="180" y="624" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">MODEL</text>
+    <text x="358" y="624" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">CACHE HIT</text>
+    <text x="478" y="624" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">SAVED</text>
+    <text x="748" y="624" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11" font-weight="bold" fill="#8b949e">COST ($ / €)</text>
+    <line x1="54" y1="636" x2="766" y2="636" stroke="#30363d" stroke-width="1"/>
+
+    <text x="72" y="666" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#f0f6fc">acme-erp</text>
+    <text x="180" y="666" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12" fill="#58a6ff">claude-sonnet-5-6</text>
+    <text x="358" y="666" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#39c5cf">89.4% Read</text>
+    <text x="478" y="666" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#3fb950">+$24.10</text>
+    <text x="748" y="666" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#e3b341">$41.80 / €38.46</text>
+    <line x1="72" y1="682" x2="748" y2="682" stroke="#28313d" stroke-width="1"/>
+
+    <text x="72" y="712" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#f0f6fc">acme-erp</text>
+    <text x="180" y="712" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="12" fill="#58a6ff">gemini-4-neon</text>
+    <text x="358" y="712" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#39c5cf">84.1% Read</text>
+    <text x="478" y="712" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="12.5" font-weight="bold" fill="#3fb950">+$14.30</text>
+    <text x="748" y="712" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#e3b341">$22.40 / €20.61</text>
+    <line x1="72" y1="728" x2="748" y2="728" stroke="#28313d" stroke-width="1"/>
+
+    <!-- Total Row -->
+    <rect x="66" y="742" width="688" height="44" rx="8" fill="#10211b" stroke="#238636" stroke-width="1"/>
+    <text x="82" y="769" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#f0f6fc">acme-erp Subtotal (Month)</text>
+    <text x="478" y="769" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#3fb950">$38.40 Saved</text>
+    <text x="738" y="769" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="14" font-weight="bold" fill="#e3b341">$64.20 / €59.06</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- STEP 4: 1-CLICK CLIENT INVOICE EXPORT (PRO ROI)                     -->
+  <!-- =================================================================== -->
+  <g class="step-card c4">
+    <rect x="812" y="476" width="756" height="346" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+    <rect class="step-ring r4" x="812" y="476" width="756" height="346" rx="14" fill="none" stroke="#e3b341" stroke-width="2.6" opacity="0"/>
+    <rect x="834" y="496" width="252" height="26" rx="13" fill="#241d13" stroke="#bb8009" stroke-width="1"/>
+    <text x="960" y="513" text-anchor="middle" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#e3b341">STEP 4 · PRO CLIENT BILLING</text>
+    <text x="834" y="552" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="20" font-weight="bold" fill="#f0f6fc">1-Click Export: Print-Ready HTML / PDF Invoice</text>
+    <text x="834" y="575" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#c9d1d9">Add custom Markup % + VAT/MwSt % + SHA-256 audit hash. Pays for Pro on invoice #1.</text>
+
+    <!-- Print-Ready Invoice Card Preview -->
+    <rect x="834" y="598" width="712" height="202" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="834" y="598" width="712" height="40" rx="10" fill="#1e293b"/>
+    <text x="854" y="623" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">Client AI Usage Statement · Acme GmbH (acme-erp)</text>
+    <text x="1526" y="623" text-anchor="end" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="11.5" fill="#93c5fd">PDF / CSV / JSON</text>
+
+    <text x="854" y="668" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#334155">Verified Net LLM API Cost (Claude + Gemini)</text>
+    <text x="1526" y="668" text-anchor="end" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="13.5" font-weight="bold" fill="#0f172a">$64.20</text>
+    <text x="854" y="694" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#334155">Agency Handling Markup (+15.0%)</text>
+    <text x="1526" y="694" text-anchor="end" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="13.5" fill="#0f172a">+$9.63</text>
+    <text x="854" y="720" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="13" fill="#334155">Statutory VAT / MwSt. (+19.0%)</text>
+    <text x="1526" y="720" text-anchor="end" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="13.5" fill="#0f172a">+$14.03</text>
+    <line x1="854" y1="736" x2="1526" y2="736" stroke="#cbd5e1" stroke-width="1.2"/>
+
+    <text x="854" y="764" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">Billable Client Total (Recoverable)</text>
+    <text x="1526" y="764" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="16" font-weight="bold" fill="#15803d">$87.86 (€80.83)</text>
+    <text x="854" y="788" font-family="DejaVu Sans Mono, Ubuntu Mono, monospace" font-size="11" fill="#475569">SHA-256 Audit Digest: 8f4a21d0...c91e  ·  Annual Pro ($24.99/yr) covered 3.5x</text>
+  </g>
+
+  <!-- Bottom Timeline Progress Track -->
+  <rect x="44" y="848" width="1512" height="10" rx="5" fill="#1f2630" stroke="#30363d" stroke-width="1"/>
+  <rect class="prog-bar" x="44" y="848" width="120" height="10" rx="5" fill="url(#progGrad)"/>
+  <text x="44" y="878" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#3fb950">1. Zero-Config Quotas</text>
+  <text x="456" y="878" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#58a6ff">2. Project vkey &amp; Spend Guard</text>
+  <text x="886" y="878" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#39c5cf">3. Live USD/EUR &amp; Cache Accounting</text>
+  <text x="1556" y="878" text-anchor="end" font-family="DejaVu Sans, Ubuntu, sans-serif" font-size="11.5" font-weight="bold" fill="#e3b341">4. Client Invoice Export</text>
+</svg>
